@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Статьи</title>
+</head>
+<body>
+    <h1>Статьи</h1>
+    <p><a href="{% url 'article_create' %}">+ Создать статью</a></p>
+
+    {% for article in articles %}
+        <hr>
+        <h2>{{ article.title }}</h2>
+        <p>{{ article.content }}</p>
+        <small>{{ article.created_at }}</small><br>
+        <a href="{% url 'article_edit' article.id %}">Редактировать</a>
+    {% empty %}
+        <p>Статей пока нет.</p>
+    {% endfor %}
+</body>
+</html>
